@@ -107,7 +107,8 @@ with st.expander("ℹ️ How this analysis works"):
 # Executive summary (auto-generated once, then cached)
 with st.spinner("Generating executive summary..."):
     exec_summary = generate_executive_summary(segment_summary.to_string())
-st.info(f"**📌 Executive Summary:** {exec_summary}")
+exec_summary_clean = exec_summary.replace("Executive Summary:", "").strip()
+st.info(f"**📌 Executive Summary:** {exec_summary_clean}")
 
 st.markdown("---")
 
